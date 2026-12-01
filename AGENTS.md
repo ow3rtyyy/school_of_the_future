@@ -22,9 +22,9 @@
 | Слой | Что используется |
 | --- | --- |
 | Разметка | чистый HTML5, `lang="ru"` |
-| Стили | один файл `style.css`, CSS-переменные, Grid и Flexbox |
+| Стили | один файл `css/style.css`, CSS-переменные, Grid и Flexbox |
 | Логика | чистый JavaScript (ES2015+), без модулей и сборки |
-| Шрифты | Google Fonts через `@import` в `style.css` |
+| Шрифты | Google Fonts через `@import` в `css/style.css` |
 | Хостинг | GitHub Pages, статика из корня `main` |
 | Хранилище | `localStorage` для темы и рекордов игр |
 | Изображения | локальные файлы в `img/`, `photos/`, `assets/` |
@@ -41,24 +41,31 @@
 
 ## 3. Архитектура сайта
 
-15 HTML-страниц, 6 JS-файлов, один `style.css`.
+15 HTML-страниц, 6 JS-файлов в `js/`, один `css/style.css`.
 
 ```text
 index.html
+css/style.css
+js/script.js, js/site-config.js, js/theme.js
+js/clips.js, js/rocket-game.js, js/meteor-game.js
 pages/news.html, news-shagi.html, news-gefest.html, news-gefest-urok.html
 pages/histrory.html, photos.html, clips.html, games.html, achievements.html
 pages/games/rocket.html, pages/games/meteor.html
 pages/achievements/den-planety-2026.html, pages/achievements/posle-pobedy.html
 pages/students/student.html
+docs/    документы для педагога, на сайт не попадают
+assets/  логотипы и иконки
+img/     фотографии событий, видео клипов
+photos/  фотографии учеников и учителей
 ```
 
 Скрипты:
 
-- `script.js` — данные и вся интерактивная логика сайта;
-- `site-config.js` — название класса;
-- `theme.js` — тема, подключается в `<head>`;
-- `clips.js` — плеер клипов;
-- `rocket-game.js`, `meteor-game.js` — игры.
+- `js/script.js` — данные и вся интерактивная логика сайта;
+- `js/site-config.js` — название класса;
+- `js/theme.js` — тема, подключается в `<head>`;
+- `js/clips.js` — плеер клипов;
+- `js/rocket-game.js`, `js/meteor-game.js` — игры.
 
 ### Шапка, меню и футер
 
@@ -92,8 +99,8 @@ pages/students/student.html
     <section class="content-section">…</section>
   </main>
   <footer class="site-footer">…</footer>
-  <script src="../script.js"></script>
-  <script src="../site-config.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/site-config.js"></script>
 </body>
 ```
 
@@ -101,11 +108,11 @@ pages/students/student.html
 
 ### Название класса
 
-В разметке остаётся плейсхолдер `8 «К»` / `8К`. `site-config.js` и `applySiteConfig()` подменяют его на актуальное название из конфига. Не вписывай в новые файлы другой номер класса вручную: скопируй плейсхолдер у соседней страницы.
+В разметке остаётся плейсхолдер `8 «К»` / `8К`. `js/site-config.js` и `applySiteConfig()` подменяют его на актуальное название из конфига. Не вписывай в новые файлы другой номер класса вручную: скопируй плейсхолдер у соседней страницы.
 
 ## 4. Архитектура CSS
 
-Один файл `style.css`. Порядок слоёв:
+Один файл `css/style.css`. Порядок слоёв:
 
 1. `:root` — базовые переменные и токены светлой темы.
 2. База и типографика, затем компоненты.
@@ -119,7 +126,7 @@ pages/students/student.html
 - переменная живёт дважды: в `:root` и в `[data-theme="dark"]`;
 - не плодить новые брейкпоинты — используй существующие;
 - не менять палитру, шрифты и радиусы без задачи;
-- стили писать в `style.css`, а не в `<style>` внутри страницы. Исключение — уникальная геометрия страницы игры, как в `pages/games/meteor.html`.
+- стили писать в `css/style.css`, а не в `<style>` внутри страницы. Исключение — уникальная геометрия страницы игры, как в `pages/games/meteor.html`.
 
 Ключевые токены:
 
@@ -139,7 +146,7 @@ pages/students/student.html
 
 ## 5. Архитектура JavaScript
 
-`script.js` — точка входа. На `DOMContentLoaded` вызываются:
+`js/script.js` — точка входа. На `DOMContentLoaded` вызываются:
 
 ```js
 renderStudents(); renderTeachers(); renderProfile();
@@ -159,8 +166,8 @@ initPhotoViewer(); initScrollDock(); initArticleViewer(); initPageTransitions();
 - HTML из данных вставляется только через `esc()` — иначе сломается разметка и появится XSS;
 - новые поля данных добавляй так, чтобы старые записи продолжали работать;
 - состояние храни в `localStorage` точечно: `school-theme` (тема), `sotf-rocket-best` и `sotf-meteor-best` (рекорды игр);
-- не подключай скрипты в `<head>` без `defer`, кроме `theme.js`;
-- не трогай `theme.js` порядок: он применяет тему до отрисовки, чтобы не было вспышки светлого фона.
+- не подключай скрипты в `<head>` без `defer`, кроме `js/theme.js`;
+- не трогай `js/theme.js` порядок: он применяет тему до отрисовки, чтобы не было вспышки светлого фона.
 
 ## 6. Данные, контент и фотографии
 
@@ -179,10 +186,10 @@ initPhotoViewer(); initScrollDock(); initArticleViewer(); initPageTransitions();
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Название страницы · 8 «К»</title>
-<script src="../theme.js"></script>
+<script src="../js/theme.js"></script>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../css/style.css">
 ```
 
 Проверь:
@@ -190,7 +197,7 @@ initPhotoViewer(); initScrollDock(); initArticleViewer(); initPageTransitions();
 - `lang="ru"` у `<html>`;
 - `title` с названием страницы и классом;
 - префикс путей соответствует глубине файла;
-- в конце — `script.js` и `site-config.js`.
+- в конце — `js/script.js` и `js/site-config.js`.
 
 ## 8. Язык — только русский
 
@@ -281,10 +288,10 @@ initPhotoViewer(); initScrollDock(); initArticleViewer(); initPageTransitions();
 3. Картинки и видео загружаются, alt-тексты на месте.
 4. Обе темы: светлая и тёмная. Нет тёмных секций на светлом фоне и светлого текста на светлом.
 5. Ширина 390px и десктоп: ничего не обрезается и не уезжает.
-6. Новая страница содержит иконку, стили и `theme.js`.
+6. Новая страница содержит иконку, стили и `js/theme.js`.
 7. JavaScript проходит проверку:
    ```powershell
-   node --check script.js
+   node --check js/script.js
    ```
 8. В консоли браузера нет ошибок.
 9. Не осталось временных файлов, закомментированных блоков и чужих фотографий.
@@ -292,7 +299,7 @@ initPhotoViewer(); initScrollDock(); initArticleViewer(); initPageTransitions();
 ## 13. Частые ошибки
 
 - **Битые пути после копирования страницы.** Проверь глубину: `../` или `../../`.
-- **Страница без иконки и темы.** Забыты `theme.js`, `favicon.png`, `apple-touch-icon.png`.
+- **Страница без иконки и темы.** Забыты `js/theme.js`, `favicon.png`, `apple-touch-icon.png`.
 - **Тёмный блок в светлой теме.** Цвет задан напрямую, а не переменной.
 - **Невидимый текст.** Светлый текст на светлом фоне: проверь `--ink` и `--ink-2`.
 - **Кракозябры.** Файлы только в UTF-8; в PowerShell читай с `-Encoding UTF8`.
@@ -324,7 +331,7 @@ initPhotoViewer(); initScrollDock(); initArticleViewer(); initPageTransitions();
 ### Мобильная шапка
 
 - **Что:** шапка на ширине до 1050px стала компактной, меню открывается бургер-кнопкой.
-- **Где:** `script.js` — `initMobileNav()`; `style.css` — блок про мобильную шапку.
+- **Где:** `js/script.js` — `initMobileNav()`; `css/style.css` — блок про мобильную шапку.
 - **Зачем:** меню занимало три строки и переполняло шапку.
 ```
 

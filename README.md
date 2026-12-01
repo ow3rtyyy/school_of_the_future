@@ -14,7 +14,7 @@ python -m http.server 8000
 
 ## Главная настройка класса
 
-Название класса хранится в одном месте — [site-config.js](site-config.js):
+Название класса хранится в одном месте — [js/site-config.js](js/site-config.js):
 
 ```js
 window.SITE_CONFIG = {
@@ -30,15 +30,22 @@ window.SITE_CONFIG = {
 ```text
 Проект/
 ├── index.html                 главная страница
-├── style.css                  дизайн-система, темы, адаптивность
-├── script.js                  данные класса и интерактивная логика
-├── theme.js                   переключение светлой и тёмной темы
-├── clips.js                   плеер страницы «Клипы»
-├── rocket-game.js             игра «Ракета-змейка»
-├── meteor-game.js             аркада «Астероидный полёт»
-├── site-config.js             единая настройка класса
 ├── README.md                  документация
 ├── CHANGELOG.md               журнал изменений
+├── AGENTS.md                  правила для агентов и ассистентов
+├── css/
+│   └── style.css              дизайн-система, темы, адаптивность
+├── js/
+│   ├── script.js              данные класса и интерактивная логика
+│   ├── theme.js               переключение светлой и тёмной темы
+│   ├── site-config.js         единая настройка класса
+│   ├── clips.js               плеер страницы «Клипы»
+│   ├── rocket-game.js         игра «Ракета-змейка»
+│   └── meteor-game.js         аркада «Астероидный полёт»
+├── docs/
+│   ├── итория.md              черновик рассказа об истории класса
+│   ├── итория.txt             пустая заметка
+│   └── Подростковая школа в 2024-2025 учебном году (общая).pptx
 ├── assets/
 │   ├── logo_school.jpg        логотип школы
 │   ├── logo-planet.png        логотип класса для hero
@@ -101,9 +108,9 @@ window.SITE_CONFIG = {
 
 ## Темы: светлая и тёмная
 
-Тема по умолчанию — тёмная. Выбор хранится в `localStorage` под ключом `school-theme`, переключатель [theme.js](theme.js) сам добавляет кнопку в меню.
+Тема по умолчанию — тёмная. Выбор хранится в `localStorage` под ключом `school-theme`, переключатель [js/theme.js](js/theme.js) сам добавляет кнопку в меню.
 
-Поверхности описаны переменными в конце [style.css](style.css):
+Поверхности описаны переменными в конце [css/style.css](css/style.css):
 
 ```css
 --hero-bg            фон hero и шапок страниц;
@@ -129,7 +136,7 @@ window.SITE_CONFIG = {
 
 ## Ученики
 
-Данные лежат в [script.js](script.js).
+Данные лежат в [js/script.js](js/script.js).
 
 ```js
 const students = [
@@ -167,7 +174,7 @@ const studentProfiles = {
 
 ## Учителя
 
-Массив `teachers` в [script.js](script.js) — 18 записей:
+Массив `teachers` в [js/script.js](js/script.js) — 18 записей:
 
 ```js
 ['ФИО учителя', 'Предмет или роль', 'Путь внутри photos/teachers/']
@@ -187,7 +194,7 @@ const studentProfiles = {
 
 ### Клипы
 
-`pages/clips.html`, плеер — [clips.js](clips.js). Видео лежат в `img/clips/`:
+`pages/clips.html`, плеер — [js/clips.js](js/clips.js). Видео лежат в `img/clips/`:
 
 ```html
 <article class="clip-card is-vertical">
@@ -203,8 +210,8 @@ const studentProfiles = {
 
 `pages/games.html` — список игр. Сейчас две:
 
-- `pages/games/rocket.html` + `rocket-game.js` — «Ракета-змейка»;
-- `pages/games/meteor.html` + `meteor-game.js` — аркада «Астероидный полёт» с зонами, растущей скоростью и посадкой на финише.
+- `pages/games/rocket.html` + `js/rocket-game.js` — «Ракета-змейка»;
+- `pages/games/meteor.html` + `js/meteor-game.js` — аркада «Астероидный полёт» с зонами, растущей скоростью и посадкой на финише.
 
 Игровые экраны всегда тёмные: сцена — это «космос», фон интерфейса берётся из `--ink`. Правило сохранения рекорда — `localStorage`.
 
@@ -218,7 +225,7 @@ const studentProfiles = {
 
 ## Дизайн-система
 
-Базовые переменные в начале [style.css](style.css):
+Базовые переменные в начале [css/style.css](css/style.css):
 
 ```css
 --ink        основной тёмно-синий;
