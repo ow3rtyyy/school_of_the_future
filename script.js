@@ -30,7 +30,7 @@ function applySiteConfig(){
 window.applySiteConfig = applySiteConfig;
 
 const students = [
-  ['Байтимиров Руслан','Активист, мультипотенциал','Байтимиров Руслан/BY_1.jpeg','ruslan-baitimirov'],['Бунаков Константин','Капитан команды «Гефест»','Бунаков Константин/BUN.jpg','konstantin-bunakov'],['Бусов Кирилл','Инженер команды «МикоБу»','Бусов Кирилл/BUS.jpg','kirill-busov'],['Виноградов Максим','Универсальная личность','Виноградов Максим/V.jpg','maksim-vinogradov'],['Динер Кирилл','Спец по 3D-технологиям','Динер Кирилл/D.jpg','kirill-diner'],['Жданович Сергей','Инженер команды «Гефест»','Жданович Сергей/J.jpg','sergey-zhdanovich'],['Ильин Максим','Программист команды «Кракен»','Ильин Максим/l_1.jpeg','maksim-ilin'],['Ковальчук Дмитрий','Программист команды «Итальянцы»','Ковальчук Дмитрий/KOC.jpg','dmitry-kovalchuk'],['Ковтунец Михаил','Участник школьных проектов','Ковтунец Михаил/MK.jpg','mihail-kovtunets'],['Константинов Михаил','Исследователь и командный игрок','Константинов Михаил/KN.jpg','mihail-konstantinov'],['Корж Михаил','Участник классных инициатив','Корж Михаил/KR.jpg','mihail-korzh'],['Кучумов Николай','Творческий участник класса','Кучумов Николай/KC.jpg','nikolay-kuchumov'],['Лелюшкина Серафима','Участница проектов класса','Лелюшкина Серафима/LL.jpeg','serafima-lelyushkina'],['Литвинова Таисия','Инициатор школьных событий','Литвинова Таисия/LT.png','taisya-litvinova'],['Малышева Диана','Участница творческих проектов','Малышева Диана/ML.jpg','diana-malysheva'],['Мартинович Артём','Участник команды класса','Мартинович Артём/MR_1.webp','artyom-martinovich'],['Миков Владимир','Участник исследовательских проектов','Миков Владимир/MV_1.webp','vladimir-mikov'],['Орлов Тимофей','Участник спортивных инициатив','Орлов Тимофей/O_1.webp','timofey-orlov'],['Павличенко Кузьма','Участник команды класса','Павличенко Кузьма/P_1.webp','kuzma-pavlichenko'],['Паладьев Даниил','Участник инженерных проектов','Паладьев Даниил/PLD_1.webp','daniil-paladiev'],['Ромадин Степан','Участник школьных событий','Ромадин Степан/R_1.webp','stepan-romadin'],['Скрягина Анастасия','Участница творческих проектов','Скрягина Анастасия/SK_1.jpeg','anastasia-skryagina'],['Стопудов Тимур','Участник команды класса','Стопудов Тимур/S.jpg','timur-stopudov'],['Тепляков Дмитрий','Участник исследовательских проектов','Тепляков Дмитрий/TPL.jpg','dmitry-teplyakov'],['Тимофти Валерия','Участница классных инициатив','Тимофти Валерия/TM.jpeg','valeria-timofti'],['Трус Ева','Участница школьных событий','Трус Ева/TR.png','eva-trus'],['Хаустов Григорий','Участник инженерных проектов','Хаустов Григорий/H.jpg','grigory-haustov'],['Хуснулина Жасмин','Участница творческих проектов','Хуснулина Жасмин/HS.jpg','jasmin-husnulina'],['Чугунова Владислава','Участница командных проектов','Чугунова Владислава/CH.jpeg','vladislava-chugunova']
+  ['Байтимиров Руслан','Активист, мультипотенциал','Байтимиров Руслан/BY_1.jpeg','ruslan-baitimirov'],['Бунаков Константин','Капитан команды «Гефест»','Бунаков Константин/BUN.jpg','konstantin-bunakov'],['Бусов Кирилл','Инженер команды «МикоБу»','Бусов Кирилл/BUS.jpg','kirill-busov'],['Виноградов Максим','Универсальная личность','Виноградов Максим/V.jpg','maksim-vinogradov'],['Динер Кирилл','Спец по 3D-технологиям','Динер Кирилл/D.jpg','kirill-diner'],['Жданович Сергей','Инженер команды «Гефест»','Жданович Сергей/J.jpg','sergey-zhdanovich'],['Ильин Максим','Программист команды «Кракен»','Ильин Максим/l_1.jpeg','maksim-ilin'],['Ковальчук Дмитрий','Программист команды «Итальянцы»','Ковальчук Дмитрий/KOC.jpg','dmitry-kovalchuk'],['Ковтунец Михаил','Участник школьных проектов','Ковтунец Михаил/MK.jpg','mihail-kovtunets'],['Константинов Михаил','Исследователь и командный игрок','Константинов Михаил/KN.jpg','mihail-konstantinov'],['Корж Михаил','Участник классных инициатив','Корж Михаил/KR.jpg','mihail-korzh'],['Кучумов Николай','Творческий участник класса','Кучумов Николай/KC.jpg','nikolay-kuchumov'],['Лелюшкина Серафима','Участница проектов класса','Лелюшкина Серафима/LL.jpeg','serafima-lelyushkina'],['Литвинова Таисия','Инициатор школьных событий','Литвинова Таисия/LT.png','taisya-litvinova'],['Малышева Диана','Участница творческих проектов','Малышева Диана/ML.jpg','diana-malysheva'],['Мартинович Артём','Участник команды класса','Мартинович Артём/MR_1.webp','artyom-martinovich'],['Миков Владимир','Участник исследовательских проектов','Миков Владимир/MV_1.webp','vladimir-mikov'],['Орлов Тимофей','Участник спортивных инициатив','Орлов Тимофей/O_1.webp','timofey-orlov'],['Павличенко Кузьма','Участник команды класса','Павличенко Кузьма/P_1.webp','kuzma-pavlichenko'],['Паладьев Даниил','Участник инженерных проектов','Паладьев Даниил/PLD_1.webp','daniil-paladiev'],['Ромадин Степан','Участник школьных событий','Ромадин Степан/R_1.webp','stepan-romadin'],['Скрягина Анастасия','Участница творческих проектов','Скрягина Анастасия/SK_1.jpeg','anastasia-skryagina'],['Стопудов Тимур','Участник команды класса','Стопудов Тимур/S.jpg','timur-stopudov'],['Тепляков Дмитрий','Участник исследовательских проектов','Тепляков Дмитрий/TPL.jpg','dmitry-teplyakov'],['Тимофти Валерия','Участница классных инициатив','Тимофти Валерия/TM.jpeg','valeria-timofti'],['Трус Ева','Каратэ · олимпиады · исследования','Трус Ева/TR_1.jpg','eva-trus'],['Хаустов Григорий','Участник инженерных проектов','Хаустов Григорий/H.jpg','grigory-haustov'],['Хуснулина Жасмин','Участница творческих проектов','Хуснулина Жасмин/HS.jpg','jasmin-husnulina'],['Чугунова Владислава','Участница командных проектов','Чугунова Владислава/CH.jpeg','vladislava-chugunova']
 ];
 
 const teachers = [
@@ -64,6 +64,43 @@ const studentDetails = {
   }
 };
 
+const studentProfiles = {
+  'eva-trus': {
+    tag: 'Ученица класса',
+    lead: 'Ева учится в нашем классе и умеет соединять вещи, которые обычно требуют разного темпа: тренировки по киокушинкай, подготовку к ВсОШ и исследовательскую работу. За каждым из этих направлений — дисциплина, любопытство и привычка идти до конца.',
+    highlights: [
+      ['Спорт', 'Киокушинкай', 'Сила, выдержка и уважение к сопернику.'],
+      ['Олимпиады', 'ВсОШ', 'Успешные выступления и выход на новые этапы.'],
+      ['Языки', 'Испанский', 'Призёр муниципального этапа.'],
+      ['Наука', 'Исследования', 'Собственные работы и защита на олимпиадах.']
+    ],
+    chapters: [
+      {
+        title: 'Дисциплина, которая начинается на татами',
+        paragraphs: [
+          'Киокушинкай — это каратэ, в котором характер проверяется не словами, а действием. Тренировки учат держать удар, сохранять собранность и уважать соперника. За уверенным взглядом на татами стоят регулярная работа, выносливость и умение не отступать, когда становится трудно.',
+          'Эта же привычка помогает Еве в учёбе. Сложная задача для неё — не повод остановиться, а ещё один рубеж, который можно разобрать на шаги и пройти.'
+        ]
+      },
+      {
+        title: 'Олимпиадная лестница',
+        paragraphs: [
+          'Всероссийская олимпиада школьников — это не один экзамен, а несколько этапов, и каждый следующий требует больше самостоятельности. Ева успешно пишет ВсОШ и выходит на более серьёзные этапы, шаг за шагом расширяя свой олимпиадный маршрут.',
+          'Особое место в нём занимает испанский язык. На муниципальном этапе Ева стала призёром — это результат не только хорошего знания грамматики, но и умения слышать язык, чувствовать культуру и не теряться перед незнакомым текстом.'
+        ]
+      },
+      {
+        title: 'Исследователь, который умеет рассказать',
+        paragraphs: [
+          'Ева пишет исследовательскую работу и представляет её на олимпиадах. Ей важно не просто найти готовый ответ, а разобраться, как он устроен: собрать материал, проверить источники, выстроить аргументацию и защитить свою точку зрения.',
+          'Такие выступления учат превращать сложную тему в ясный рассказ — навык, который пригодится и в науке, и в олимпиадных испытаниях, и в любой профессии, где нужно уметь объяснять.'
+        ]
+      }
+    ],
+    closing: 'Каратэ, олимпиады и исследования — три разных языка, на которых Ева говорит об одном: о дисциплине, любопытстве и уважении к делу. Впереди — новые этапы, новые вопросы и новые тренировки. И у неё есть главное, что помогает двигаться дальше, — умение не сдаваться после первого шага.'
+  }
+};
+
 function renderProfile(){
   const element = document.querySelector('[data-profile]');
   if(!element) return;
@@ -71,6 +108,16 @@ function renderProfile(){
   const [name, role, image] = students.find((item) => item[3] === id) || students.at(-1);
   const details = studentDetails[id] || {};
   const infoCard = (title, text, fallback) => `<article class="info-card"><h3>${title}</h3><p>${esc(text || fallback)}</p></article>`;
+  const className = getSiteConfig().className;
+  const profile = studentProfiles[id];
+  if(profile){
+    const photo = image ? `<img src="${photoRoot}${image}" alt="${esc(name)}">` : '<div class="placeholder" style="height:100%;padding:85px 20px"><div class="placeholder-mark">+</div><p>Фото появится позже</p></div>';
+    const highlights = profile.highlights.map(([label, title, text]) => `<article class="profile-highlight"><span>${esc(label)}</span><strong>${esc(title)}</strong><p>${esc(text)}</p></article>`).join('');
+    const chapters = profile.chapters.map((chapter, index) => `<section class="profile-chapter"><span class="chapter-number">${String(index + 1).padStart(2, '0')}</span><div><h2>${esc(chapter.title)}</h2>${chapter.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}</div></section>`).join('');
+    document.title = `${name} — профиль ученика · ${className}`;
+    element.innerHTML = `<a class="back-link" href="../../index.html#students">← Вернуться к ученикам</a><article class="student-profile student-profile--rich"><aside class="profile-aside"><figure class="profile-photo profile-photo--rich">${photo}<figcaption class="profile-photo-label"><strong>${esc(name)}</strong><span>${esc(className)} · Школа будущего</span></figcaption></figure><div class="profile-direction"><span>Киокушинкай</span><span>ВсОШ</span><span>Испанский</span><span>Исследования</span></div></aside><div class="profile-content profile-content--rich"><div class="profile-meta"><span class="tag">${esc(profile.tag)}</span><span>${esc(className)} · 2026</span></div><h1 class="page-title">${esc(name)}</h1><p class="profile-subtitle">Каратэ · олимпиады · исследования</p><p class="profile-lead">${esc(profile.lead)}</p><div class="profile-highlights" aria-label="Главные направления">${highlights}</div><div class="profile-story">${chapters}</div><div class="profile-closing"><p>${esc(profile.closing)}</p></div></div></article>`;
+    return;
+  }
   element.innerHTML = `<a class="back-link" href="../../index.html#students">← Вернуться к ученикам</a><div class="student-profile"><div class="profile-photo">${image ? `<img src="${photoRoot}${image}" alt="${esc(name)}">` : '<div class="placeholder" style="height:100%;padding:85px 20px"><div class="placeholder-mark">+</div><p>Фото появится позже</p></div>'}</div><div class="profile-content"><div class="profile-meta"><span class="tag">Ученик класса</span><span>8 «К» · 2026</span></div><h1 class="page-title" style="font-size:clamp(40px,5vw,68px)">${esc(name)}</h1><p>${esc(role)}. Здесь появится личная история, интересы и важные этапы школьного пути.</p><div class="profile-cards">${infoCard('Достижения', details.achievements, 'Добавьте олимпиады, конкурсы, проекты и другие результаты.')}${infoCard('Проекты', details.projects, 'Место для описания командной и индивидуальной работы.')}${infoCard('Интересы', details.interests, 'Здесь можно рассказать о хобби, навыках и мечтах ученика.')}${infoCard('Галерея', details.gallery, 'Фотографии и материалы будут добавлены позже.')}</div></div></div>`;
 }
 
