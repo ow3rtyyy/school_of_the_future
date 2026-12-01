@@ -350,3 +350,107 @@ body{animation:page-fade-in .3s ease}
 [data-theme="dark"] .profile-closing{background:linear-gradient(135deg,#061523,#0d3347);border:1px solid var(--line);box-shadow:0 18px 42px rgba(0,0,0,.35)}
 
 @media(max-width:720px){.student-profile--rich{grid-template-columns:1fr;gap:26px}.profile-photo--rich{max-width:100%}.profile-highlights{grid-template-columns:1fr}.profile-chapter{grid-template-columns:1fr;gap:10px;padding-top:22px}.chapter-number{width:36px;height:36px;border-radius:11px}.profile-lead{font-size:17px}.profile-closing{padding:22px}}
+
+/* Logo hero. */
+.hero-logo{position:relative;z-index:2;width:clamp(220px,26vw,370px);height:auto;filter:drop-shadow(0 26px 48px rgba(6,26,48,.35)) drop-shadow(0 0 38px rgba(37,183,227,.4));animation:logo-float 7s ease-in-out infinite;will-change:transform}
+@keyframes logo-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.022)}}
+@media(max-width:1100px){.hero-logo{width:clamp(190px,24vw,300px)}}
+@media(max-width:720px){.hero-logo{width:205px}}
+@media(max-width:480px){.hero-logo{width:168px}}
+@media(prefers-reduced-motion:reduce){.hero-logo{animation:none}}
+
+/* Theme tokens shared by both colour schemes. */
+:root{
+  --hero-bg:linear-gradient(160deg,#eef8ff 0%,#dceefb 52%,#f0f9e9 100%);
+  --hero-ink:var(--ink);
+  --hero-line:rgba(11,32,56,.12);
+  --hero-lead:#42586c;
+  --hero-note:#5f778c;
+  --star:#7cc4de;
+  --star-glow:rgba(37,183,227,.55);
+  --star-accent:#9bc22f;
+  --star-accent-glow:rgba(108,151,0,.4);
+  --orbit-1:rgba(37,183,227,.45);
+  --orbit-2:rgba(108,151,0,.38);
+  --panel-soft:#eef5fb;
+  --panel-soft-ink:var(--ink);
+  --panel-soft-muted:#5a7186;
+  --notice-bg:linear-gradient(135deg,#e9f4ff,#eef8e4);
+  --notice-ink:var(--ink);
+  --notice-muted:#4f6579;
+  --footer-bg:#eef5fb;
+  --footer-ink:var(--ink);
+  --footer-muted:#5c7085;
+  --footer-link:#22405a;
+  --video-bg:#dbe7f0;
+  --accent-on-surface:#5c8100;
+}
+[data-theme="dark"]{
+  --hero-bg:linear-gradient(160deg,#071a30 0%,#0a2541 62%,#071a30 100%);
+  --hero-ink:#fff;
+  --hero-line:#173f5c;
+  --hero-lead:#b2c8d6;
+  --hero-note:#8faec0;
+  --star:#e9fbff;
+  --star-glow:rgba(125,228,255,.9);
+  --star-accent:var(--lime);
+  --star-accent-glow:rgba(184,229,27,.9);
+  --orbit-1:rgba(106,223,241,.56);
+  --orbit-2:rgba(184,229,27,.45);
+  --panel-soft:#0f2c40;
+  --panel-soft-ink:#fff;
+  --panel-soft-muted:#9fb8c8;
+  --notice-bg:var(--ink);
+  --notice-ink:#fff;
+  --notice-muted:#b7cbd4;
+  --footer-bg:#061320;
+  --footer-ink:#fff;
+  --footer-muted:#a9bdc7;
+  --footer-link:#dbe9df;
+  --video-bg:#071a30;
+  --accent-on-surface:var(--lime);
+}
+
+/* Themed surfaces. */
+.hero,.page-hero,.achievement-hero{background:var(--hero-bg);color:var(--hero-ink);border-bottom-color:var(--hero-line)}
+.lead,.page-intro,.achievement-hero .page-intro{color:var(--hero-lead)}
+.hero-counters span,.cosmic-note,.hero-back{color:var(--hero-note)}
+.hero h1 span,.hero-counters strong,.achievement-hero .eyebrow{color:var(--accent-on-surface)}
+.story-quote,.gallery-note{background:var(--panel-soft);color:var(--panel-soft-ink)}
+.story-quote p{color:var(--panel-soft-ink)}
+.story-quote span,.gallery-note p{color:var(--panel-soft-muted)}
+.gallery-note strong{color:var(--panel-soft-ink)}
+.gallery-note .tag{background:rgba(184,229,27,.22);color:var(--accent-on-surface)}
+.hero-avatar{background:var(--panel-soft);color:var(--accent-on-surface)}
+.profile-closing{background:var(--panel-soft);color:var(--panel-soft-ink);box-shadow:0 18px 42px rgba(11,32,56,.1)}
+.notice{background:var(--notice-bg);color:var(--notice-ink)}
+.notice p{color:var(--notice-muted)}
+.site-footer{background:var(--footer-bg);color:var(--footer-ink);border-top:1px solid var(--line)}
+.site-footer p{color:var(--footer-muted)}
+.footer-links a{color:var(--footer-link)}
+.clip-card{background:var(--video-bg)}
+.star-field span{background:var(--star);box-shadow:0 0 8px var(--star-glow)}
+.star-field span:nth-child(7n){background:var(--star-accent);box-shadow:0 0 13px var(--star-accent-glow)}
+.orbit{border-color:var(--orbit-1)}
+.orbit.two{border-color:var(--orbit-2)}
+[data-theme="light"] .achievement-hero-media img{border-color:rgba(11,32,56,.14);box-shadow:0 24px 60px rgba(11,32,56,.18)}
+[data-theme="light"] .hero:before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 9% 24%,rgba(11,32,56,.34) 0 1px,transparent 1.8px),radial-gradient(circle at 76% 18%,rgba(12,116,155,.55) 0 1px,transparent 1.8px),radial-gradient(circle at 49% 75%,rgba(92,129,0,.45) 0 1px,transparent 1.7px),radial-gradient(circle at 92% 74%,rgba(11,32,56,.34) 0 1px,transparent 1.7px);background-size:260px 220px,340px 260px,410px 300px,300px 250px;opacity:.62}
+[data-theme="light"] .achievement-hero:before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 8% 22%,rgba(11,32,56,.34) 0 1px,transparent 1.7px),radial-gradient(circle at 72% 14%,rgba(12,116,155,.55) 0 1px,transparent 1.8px),radial-gradient(circle at 48% 82%,rgba(92,129,0,.45) 0 1px,transparent 1.7px),radial-gradient(circle at 92% 70%,rgba(11,32,56,.34) 0 1px,transparent 1.7px);background-size:230px 200px,310px 250px,380px 280px,280px 230px;opacity:.55;pointer-events:none}
+
+/* Primary and secondary actions follow the theme. */
+.button.secondary{color:var(--ink);border-color:rgba(11,32,56,.2);background:rgba(37,183,227,.06)}
+.hero .button.secondary,.page-hero .button.secondary,.achievement-hero .button.secondary{color:var(--hero-ink);border-color:var(--hero-line);background:rgba(37,183,227,.12)}
+.button.secondary:hover{border-color:var(--blue);color:var(--blue-deep)}
+.hero .button.secondary:hover,.page-hero .button.secondary:hover,.achievement-hero .button.secondary:hover{color:var(--accent-on-surface);border-color:var(--accent-on-surface)}
+[data-theme="light"] .achievement-card{background:var(--white);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+[data-theme="light"] .achievement-card:nth-child(2){background:linear-gradient(160deg,#e8f4fb,#d8ecf7);border-color:#cbe1f0}
+[data-theme="light"] .achievement-card:nth-child(3){background:var(--lime);color:var(--ink);border-color:transparent}
+[data-theme="light"] .achievement-card strong{color:var(--blue-deep)}
+[data-theme="light"] .achievement-card:nth-child(3) strong{color:var(--ink)}
+[data-theme="light"] .month-nav a:hover{background:var(--blue-deep);color:#fff}
+/* Keep the scroll cue clear of the counters on desktop. */
+@media(min-width:1101px){.cosmic-note{bottom:calc(9% + 58px)}.hero-counters{bottom:calc(8% + 58px)}}
+@media(max-width:1100px){.hero .cosmic-note{display:none}}
+/* Mobile: keep counters clear of the floating arrows and let the hero grow. */
+@media(max-width:720px){.hero-counters{right:70px}}
+@media(max-width:480px){.hero{height:auto;min-height:calc(100svh - 78px)}}
