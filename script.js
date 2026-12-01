@@ -56,17 +56,25 @@ function renderTeachers(){
   element.innerHTML = teachers.map(([name, subject, image]) => `<article class="teacher-card"><img src="${teacherRoot}${image}" alt="${esc(name)}"><h3>${esc(name)}</h3><p>${esc(subject)}</p></article>`).join('');
 }
 
-const studentDetails = {
-  'maksim-vinogradov': {
-    achievements: 'Победы в олимпиадах по английскому языку и по программированию.',
-    projects: 'Работа над сайтом школы и разработка лунохода.',
-    interests: 'Программирование, английский язык и математика.'
-  }
+const profileSkeleton = {
+  tag: 'Ученик класса',
+  subtitle: '',
+  directions: [],
+  lead: '',
+  highlights: [['', '', ''], ['', '', ''], ['', '', ''], ['', '', '']],
+  chapters: [
+    { title: '', paragraphs: [''] },
+    { title: '', paragraphs: [''] },
+    { title: '', paragraphs: [''] }
+  ],
+  closing: ''
 };
 
 const studentProfiles = {
   'eva-trus': {
     tag: 'Ученица класса',
+    subtitle: 'Каратэ · олимпиады · исследования',
+    directions: ['Киокушинкай', 'ВсОШ', 'Испанский', 'Исследования'],
     lead: 'Ева учится в нашем классе и умеет соединять вещи, которые обычно требуют разного темпа: тренировки по киокушинкай, подготовку к ВсОШ и исследовательскую работу. За каждым из этих направлений — дисциплина, любопытство и привычка идти до конца.',
     highlights: [
       ['Спорт', 'Киокушинкай', 'Сила, выдержка и уважение к сопернику.'],
@@ -98,6 +106,14 @@ const studentProfiles = {
       }
     ],
     closing: 'Каратэ, олимпиады и исследования — три разных языка, на которых Ева говорит об одном: о дисциплине, любопытстве и уважении к делу. Впереди — новые этапы, новые вопросы и новые тренировки. И у неё есть главное, что помогает двигаться дальше, — умение не сдаваться после первого шага.'
+  },
+  'maksim-vinogradov': {
+    tag: 'Ученик класса',
+    highlights: [
+      ['Достижения', '', 'Победы в олимпиадах по английскому языку и по программированию.'],
+      ['Проекты', '', 'Работа над сайтом школы и разработка лунохода.'],
+      ['Интересы', '', 'Программирование, английский язык и математика.']
+    ]
   }
 };
 
@@ -105,20 +121,15 @@ function renderProfile(){
   const element = document.querySelector('[data-profile]');
   if(!element) return;
   const id = new URLSearchParams(location.search).get('id');
-  const [name, role, image] = students.find((item) => item[3] === id) || students.at(-1);
-  const details = studentDetails[id] || {};
-  const infoCard = (title, text, fallback) => `<article class="info-card"><h3>${title}</h3><p>${esc(text || fallback)}</p></article>`;
+  const [name, , image] = students.find((item) => item[3] === id) || students.at(-1);
+  const profile = { ...profileSkeleton, ...(studentProfiles[id] || {}) };
   const className = getSiteConfig().className;
-  const profile = studentProfiles[id];
-  if(profile){
-    const photo = image ? `<img src="${photoRoot}${image}" alt="${esc(name)}">` : '<div class="placeholder" style="height:100%;padding:85px 20px"><div class="placeholder-mark">+</div><p>Фото появится позже</p></div>';
-    const highlights = profile.highlights.map(([label, title, text]) => `<article class="profile-highlight"><span>${esc(label)}</span><strong>${esc(title)}</strong><p>${esc(text)}</p></article>`).join('');
-    const chapters = profile.chapters.map((chapter, index) => `<section class="profile-chapter"><span class="chapter-number">${String(index + 1).padStart(2, '0')}</span><div><h2>${esc(chapter.title)}</h2>${chapter.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}</div></section>`).join('');
-    document.title = `${name} — профиль ученика · ${className}`;
-    element.innerHTML = `<a class="back-link" href="../../index.html#students">← Вернуться к ученикам</a><article class="student-profile student-profile--rich"><aside class="profile-aside"><figure class="profile-photo profile-photo--rich">${photo}<figcaption class="profile-photo-label"><strong>${esc(name)}</strong><span>${esc(className)} · Школа будущего</span></figcaption></figure><div class="profile-direction"><span>Киокушинкай</span><span>ВсОШ</span><span>Испанский</span><span>Исследования</span></div></aside><div class="profile-content profile-content--rich"><div class="profile-meta"><span class="tag">${esc(profile.tag)}</span><span>${esc(className)} · 2026</span></div><h1 class="page-title">${esc(name)}</h1><p class="profile-subtitle">Каратэ · олимпиады · исследования</p><p class="profile-lead">${esc(profile.lead)}</p><div class="profile-highlights" aria-label="Главные направления">${highlights}</div><div class="profile-story">${chapters}</div><div class="profile-closing"><p>${esc(profile.closing)}</p></div></div></article>`;
-    return;
-  }
-  element.innerHTML = `<a class="back-link" href="../../index.html#students">← Вернуться к ученикам</a><div class="student-profile"><div class="profile-photo">${image ? `<img src="${photoRoot}${image}" alt="${esc(name)}">` : '<div class="placeholder" style="height:100%;padding:85px 20px"><div class="placeholder-mark">+</div><p>Фото появится позже</p></div>'}</div><div class="profile-content"><div class="profile-meta"><span class="tag">Ученик класса</span><span>8 «К» · 2026</span></div><h1 class="page-title" style="font-size:clamp(40px,5vw,68px)">${esc(name)}</h1><p>${esc(role)}. Здесь появится личная история, интересы и важные этапы школьного пути.</p><div class="profile-cards">${infoCard('Достижения', details.achievements, 'Добавьте олимпиады, конкурсы, проекты и другие результаты.')}${infoCard('Проекты', details.projects, 'Место для описания командной и индивидуальной работы.')}${infoCard('Интересы', details.interests, 'Здесь можно рассказать о хобби, навыках и мечтах ученика.')}${infoCard('Галерея', details.gallery, 'Фотографии и материалы будут добавлены позже.')}</div></div></div>`;
+  const photo = image ? `<img src="${photoRoot}${image}" alt="${esc(name)}">` : '<div class="placeholder" style="height:100%;padding:85px 20px"><div class="placeholder-mark">+</div><p>Фото появится позже</p></div>';
+  const directions = profile.directions.length ? `<div class="profile-direction">${profile.directions.map((item) => `<span>${esc(item)}</span>`).join('')}</div>` : '';
+  const highlights = profile.highlights.map(([label, title, text]) => `<article class="profile-highlight"><span>${esc(label)}</span><strong>${esc(title)}</strong><p>${esc(text)}</p></article>`).join('');
+  const chapters = profile.chapters.map((chapter, index) => `<section class="profile-chapter"><span class="chapter-number">${String(index + 1).padStart(2, '0')}</span><div><h2>${esc(chapter.title)}</h2>${chapter.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}</div></section>`).join('');
+  document.title = `${name} — профиль ученика · ${className}`;
+  element.innerHTML = `<a class="back-link" href="../../index.html#students">← Вернуться к ученикам</a><article class="student-profile student-profile--rich"><aside class="profile-aside"><figure class="profile-photo profile-photo--rich">${photo}<figcaption class="profile-photo-label"><strong>${esc(name)}</strong><span>${esc(className)} · Школа будущего</span></figcaption></figure>${directions}</aside><div class="profile-content profile-content--rich"><div class="profile-meta"><span class="tag">${esc(profile.tag)}</span><span>${esc(className)} · 2026</span></div><h1 class="page-title">${esc(name)}</h1><p class="profile-subtitle">${esc(profile.subtitle)}</p><p class="profile-lead">${esc(profile.lead)}</p><div class="profile-highlights" aria-label="Главные направления">${highlights}</div><div class="profile-story">${chapters}</div><div class="profile-closing"><p>${esc(profile.closing)}</p></div></div></article>`;
 }
 
 function initHeroScrollCue(){
