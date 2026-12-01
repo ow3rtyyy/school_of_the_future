@@ -30,7 +30,7 @@ function applySiteConfig(){
 window.applySiteConfig = applySiteConfig;
 
 const students = [
-  ['Байтимиров Руслан','Активист, мультипотенциал','Байтимиров Руслан/BY.png','ruslan-baitimirov'],['Бунаков Константин','Капитан команды «Гефест»','Бунаков Константин/BUN.jpg','konstantin-bunakov'],['Бусов Кирилл','Инженер команды «МикоБу»','Бусов Кирилл/BUS.jpg','kirill-busov'],['Виноградов Максим','Универсальная личность','Виноградов Максим/V.jpg','maksim-vinogradov'],['Динер Кирилл','Спец по 3D-технологиям','Динер Кирилл/D.jpg','kirill-diner'],['Жданович Сергей','Инженер команды «Гефест»','Жданович Сергей/J.jpg','sergey-zhdanovich'],['Ильин Максим','Программист команды «Кракен»','Ильин Максим/I.jpg','maksim-ilin'],['Ковальчук Дмитрий','Программист команды «Итальянцы»','Ковальчук Дмитрий/KOC.jpg','dmitry-kovalchuk'],['Ковтунец Михаил','Участник школьных проектов','Ковтунец Михаил/MK.jpg','mihail-kovtunets'],['Константинов Михаил','Исследователь и командный игрок','Константинов Михаил/KN.jpg','mihail-konstantinov'],['Корж Михаил','Участник классных инициатив','Корж Михаил/KR.jpg','mihail-korzh'],['Кучумов Николай','Творческий участник класса','Кучумов Николай/KC.jpg','nikolay-kuchumov'],['Лелюшкина Серафима','Участница проектов класса','Лелюшкина Серафима/LL.jpeg','serafima-lelyushkina'],['Литвинова Таисия','Инициатор школьных событий','Литвинова Таисия/LT.png','taisya-litvinova'],['Малышева Диана','Участница творческих проектов','Малышева Диана/ML.jpg','diana-malysheva'],['Мартинович Артём','Участник команды класса','Мартинович Артём/MR.jpg','artyom-martinovich'],['Миков Владимир','Участник исследовательских проектов','Миков Владимир/MV.jpg','vladimir-mikov'],['Орлов Тимофей','Участник спортивных инициатив','Орлов Тимофей/O.jpg','timofey-orlov'],['Павличенко Кузьма','Участник команды класса','Павличенко Кузьма/P.jpg','kuzma-pavlichenko'],['Паладьев Даниил','Участник инженерных проектов','Паладьев Даниил/PLD.jpg','daniil-paladiev'],['Ромадин Степан','Участник школьных событий','Ромадин Степан/R.jpg','stepan-romadin'],['Скрягина Анастасия','Участница творческих проектов','Скрягина Анастасия/SK_1.jpeg','anastasia-skryagina'],['Стопудов Тимур','Участник команды класса','Стопудов Тимур/S.jpg','timur-stopudov'],['Тепляков Дмитрий','Участник исследовательских проектов','Тепляков Дмитрий/TPL.jpg','dmitry-teplyakov'],['Тимофти Валерия','Участница классных инициатив','Тимофти Валерия/TM.jpeg','valeria-timofti'],['Трус Ева','Участница школьных событий','Трус Ева/TR.png','eva-trus'],['Хаустов Григорий','Участник инженерных проектов','Хаустов Григорий/H.jpg','grigory-haustov'],['Хуснулина Жасмин','Участница творческих проектов','Хуснулина Жасмин/HS.jpg','jasmin-husnulina'],['Чугунова Владислава','Участница командных проектов','Чугунова Владислава/CH.jpeg','vladislava-chugunova'],['Новый участник','Карточка для заполнения','', 'new-student']
+  ['Байтимиров Руслан','Активист, мультипотенциал','Байтимиров Руслан/BY_1.jpeg','ruslan-baitimirov'],['Бунаков Константин','Капитан команды «Гефест»','Бунаков Константин/BUN.jpg','konstantin-bunakov'],['Бусов Кирилл','Инженер команды «МикоБу»','Бусов Кирилл/BUS.jpg','kirill-busov'],['Виноградов Максим','Универсальная личность','Виноградов Максим/V.jpg','maksim-vinogradov'],['Динер Кирилл','Спец по 3D-технологиям','Динер Кирилл/D.jpg','kirill-diner'],['Жданович Сергей','Инженер команды «Гефест»','Жданович Сергей/J.jpg','sergey-zhdanovich'],['Ильин Максим','Программист команды «Кракен»','Ильин Максим/l_1.jpeg','maksim-ilin'],['Ковальчук Дмитрий','Программист команды «Итальянцы»','Ковальчук Дмитрий/KOC.jpg','dmitry-kovalchuk'],['Ковтунец Михаил','Участник школьных проектов','Ковтунец Михаил/MK.jpg','mihail-kovtunets'],['Константинов Михаил','Исследователь и командный игрок','Константинов Михаил/KN.jpg','mihail-konstantinov'],['Корж Михаил','Участник классных инициатив','Корж Михаил/KR.jpg','mihail-korzh'],['Кучумов Николай','Творческий участник класса','Кучумов Николай/KC.jpg','nikolay-kuchumov'],['Лелюшкина Серафима','Участница проектов класса','Лелюшкина Серафима/LL.jpeg','serafima-lelyushkina'],['Литвинова Таисия','Инициатор школьных событий','Литвинова Таисия/LT.png','taisya-litvinova'],['Малышева Диана','Участница творческих проектов','Малышева Диана/ML.jpg','diana-malysheva'],['Мартинович Артём','Участник команды класса','Мартинович Артём/MR_1.webp','artyom-martinovich'],['Миков Владимир','Участник исследовательских проектов','Миков Владимир/MV_1.webp','vladimir-mikov'],['Орлов Тимофей','Участник спортивных инициатив','Орлов Тимофей/O_1.webp','timofey-orlov'],['Павличенко Кузьма','Участник команды класса','Павличенко Кузьма/P_1.webp','kuzma-pavlichenko'],['Паладьев Даниил','Участник инженерных проектов','Паладьев Даниил/PLD_1.webp','daniil-paladiev'],['Ромадин Степан','Участник школьных событий','Ромадин Степан/R_1.webp','stepan-romadin'],['Скрягина Анастасия','Участница творческих проектов','Скрягина Анастасия/SK_1.jpeg','anastasia-skryagina'],['Стопудов Тимур','Участник команды класса','Стопудов Тимур/S.jpg','timur-stopudov'],['Тепляков Дмитрий','Участник исследовательских проектов','Тепляков Дмитрий/TPL.jpg','dmitry-teplyakov'],['Тимофти Валерия','Участница классных инициатив','Тимофти Валерия/TM.jpeg','valeria-timofti'],['Трус Ева','Участница школьных событий','Трус Ева/TR.png','eva-trus'],['Хаустов Григорий','Участник инженерных проектов','Хаустов Григорий/H.jpg','grigory-haustov'],['Хуснулина Жасмин','Участница творческих проектов','Хуснулина Жасмин/HS.jpg','jasmin-husnulina'],['Чугунова Владислава','Участница командных проектов','Чугунова Владислава/CH.jpeg','vladislava-chugunova']
 ];
 
 const teachers = [
@@ -38,8 +38,8 @@ const teachers = [
 ];
 
 const root = location.pathname.includes('/pages/students/') ? '../../' : location.pathname.includes('/pages/') ? '../' : './';
-const photoRoot = `${root}Фото 8K/1/Ученики/`;
-const teacherRoot = `${root}Фото 8K/Учителя/`;
+const photoRoot = `${root}photos/students/`;
+const teacherRoot = `${root}photos/teachers/`;
 const esc = (value) => String(value).replace(/[&<>'"]/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
 
 function renderStudents(){
@@ -56,12 +56,22 @@ function renderTeachers(){
   element.innerHTML = teachers.map(([name, subject, image]) => `<article class="teacher-card"><img src="${teacherRoot}${image}" alt="${esc(name)}"><h3>${esc(name)}</h3><p>${esc(subject)}</p></article>`).join('');
 }
 
+const studentDetails = {
+  'maksim-vinogradov': {
+    achievements: 'Победы в олимпиадах по английскому языку и по программированию.',
+    projects: 'Работа над сайтом школы и разработка лунохода.',
+    interests: 'Программирование, английский язык и математика.'
+  }
+};
+
 function renderProfile(){
   const element = document.querySelector('[data-profile]');
   if(!element) return;
-  const id = new URLSearchParams(location.search).get('id') || 'new-student';
+  const id = new URLSearchParams(location.search).get('id');
   const [name, role, image] = students.find((item) => item[3] === id) || students.at(-1);
-  element.innerHTML = `<a class="back-link" href="../../index.html#students">← Вернуться к ученикам</a><div class="student-profile"><div class="profile-photo">${image ? `<img src="${photoRoot}${image}" alt="${esc(name)}">` : '<div class="placeholder" style="height:100%;padding:85px 20px"><div class="placeholder-mark">+</div><p>Фото появится позже</p></div>'}</div><div class="profile-content"><div class="profile-meta"><span class="tag">Ученик класса</span><span>8 «К» · 2026</span></div><h1 class="page-title" style="font-size:clamp(40px,5vw,68px)">${esc(name)}</h1><p>${esc(role)}. Здесь появится личная история, интересы и важные этапы школьного пути.</p><div class="profile-cards"><article class="info-card"><h3>Достижения</h3><p>Добавьте олимпиады, конкурсы, проекты и другие результаты.</p></article><article class="info-card"><h3>Проекты</h3><p>Место для описания командной и индивидуальной работы.</p></article><article class="info-card"><h3>Интересы</h3><p>Здесь можно рассказать о хобби, навыках и мечтах ученика.</p></article><article class="info-card"><h3>Галерея</h3><p>Фотографии и материалы будут добавлены позже.</p></article></div></div></div>`;
+  const details = studentDetails[id] || {};
+  const infoCard = (title, text, fallback) => `<article class="info-card"><h3>${title}</h3><p>${esc(text || fallback)}</p></article>`;
+  element.innerHTML = `<a class="back-link" href="../../index.html#students">← Вернуться к ученикам</a><div class="student-profile"><div class="profile-photo">${image ? `<img src="${photoRoot}${image}" alt="${esc(name)}">` : '<div class="placeholder" style="height:100%;padding:85px 20px"><div class="placeholder-mark">+</div><p>Фото появится позже</p></div>'}</div><div class="profile-content"><div class="profile-meta"><span class="tag">Ученик класса</span><span>8 «К» · 2026</span></div><h1 class="page-title" style="font-size:clamp(40px,5vw,68px)">${esc(name)}</h1><p>${esc(role)}. Здесь появится личная история, интересы и важные этапы школьного пути.</p><div class="profile-cards">${infoCard('Достижения', details.achievements, 'Добавьте олимпиады, конкурсы, проекты и другие результаты.')}${infoCard('Проекты', details.projects, 'Место для описания командной и индивидуальной работы.')}${infoCard('Интересы', details.interests, 'Здесь можно рассказать о хобби, навыках и мечтах ученика.')}${infoCard('Галерея', details.gallery, 'Фотографии и материалы будут добавлены позже.')}</div></div></div>`;
 }
 
 function initHeroScrollCue(){
@@ -457,4 +467,30 @@ function initArticleViewer(){
   }, { passive: true });
 }
 
-document.addEventListener('DOMContentLoaded', () => { renderStudents(); renderTeachers(); renderProfile(); applySiteConfig(); initHeroScrollCue(); initCosmicScene(); initPhotoViewer(); initScrollDock(); initArticleViewer(); });
+function initPageTransitions(){
+  let leaving = false;
+  window.addEventListener('pageshow', (event) => {
+    if(event.persisted){
+      leaving = false;
+      document.body.getAnimations().forEach((animation) => animation.cancel());
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if(leaving || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if(!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+    const target = new URL(link.href, location.href);
+    if(target.protocol !== location.protocol || target.host !== location.host) return;
+    if(!/\.html?$/i.test(target.pathname)) return;
+    if(target.hash && target.pathname === location.pathname) return;
+    event.preventDefault();
+    if(prefersReducedMotion()){ location.href = target.href; return; }
+    leaving = true;
+    try {
+      document.body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease', fill: 'forwards' });
+    } catch(error) {}
+    setTimeout(() => { location.href = target.href; }, 180);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderStudents(); renderTeachers(); renderProfile(); applySiteConfig(); initHeroScrollCue(); initCosmicScene(); initPhotoViewer(); initScrollDock(); initArticleViewer(); initPageTransitions(); });
