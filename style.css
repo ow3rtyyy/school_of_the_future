@@ -454,3 +454,8 @@ body{animation:page-fade-in .3s ease}
 /* Mobile: keep counters clear of the floating arrows and let the hero grow. */
 @media(max-width:720px){.hero-counters{right:70px}}
 @media(max-width:480px){.hero{height:auto;min-height:calc(100svh - 78px)}}
+
+/* Secondary button: dark theme keeps light text. */
+[data-theme="dark"] .button.secondary{color:#eaf4fa;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
+[data-theme="dark"] .button.secondary:hover{color:#eaf4fa;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.16)}
+[data-theme="dark"] .hero .button.secondary,[data-theme="dark"] .page-hero .button.secondary,[data-theme="dark"] .achievement-hero .button.secondary{color:#fff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
