@@ -759,4 +759,43 @@ function initPageTransitions(){
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => { renderStudents(); renderTeachers(); renderProfile(); applySiteConfig(); initHeroScrollCue(); initCosmicScene(); initPhotoViewer(); initScrollDock(); initArticleViewer(); initPageTransitions(); });
+function initMobileNav(){
+  const header = document.querySelector('.site-header');
+  const inner = header ? header.querySelector('.nav-inner') : null;
+  const nav = header ? header.querySelector('.nav-menu') : null;
+  if(!header || !inner || !nav || header.querySelector('.nav-toggle')) return;
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'nav-toggle';
+  toggle.setAttribute('aria-expanded','false');
+  toggle.setAttribute('aria-controls','site-nav');
+  toggle.setAttribute('aria-label','Открыть меню');
+  toggle.innerHTML = '<span></span><span></span><span></span>';
+
+  if(!nav.id) nav.id = 'site-nav';
+
+  const themeButton = nav.querySelector('[data-theme-toggle]');
+  if(themeButton) inner.appendChild(themeButton);
+  inner.appendChild(toggle);
+  document.documentElement.classList.add('nav-enhanced');
+
+  const setState = (open) => {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  };
+
+  toggle.addEventListener('click', () => setState(!nav.classList.contains('is-open')));
+  nav.addEventListener('click', (event) => { if(event.target.closest('a')) setState(false); });
+  document.addEventListener('click', (event) => { if(!header.contains(event.target)) setState(false); });
+  document.addEventListener('keydown', (event) => {
+    if(event.key === 'Escape' && nav.classList.contains('is-open')){
+      setState(false);
+      toggle.focus();
+    }
+  });
+  window.addEventListener('resize', () => { if(window.innerWidth > 1050) setState(false); });
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderStudents(); renderTeachers(); renderProfile(); applySiteConfig(); initHeroScrollCue(); initCosmicScene(); initPhotoViewer(); initScrollDock(); initArticleViewer(); initPageTransitions(); initMobileNav(); });

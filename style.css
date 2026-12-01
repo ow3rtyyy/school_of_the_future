@@ -459,3 +459,28 @@ body{animation:page-fade-in .3s ease}
 [data-theme="dark"] .button.secondary{color:#eaf4fa;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
 [data-theme="dark"] .button.secondary:hover{color:#eaf4fa;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.16)}
 [data-theme="dark"] .hero .button.secondary,[data-theme="dark"] .page-hero .button.secondary,[data-theme="dark"] .achievement-hero .button.secondary{color:#fff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
+
+/* Компактная шапка на мобильных: бургер-меню. */
+.nav-toggle{display:none}
+@media(max-width:1050px){
+  html.nav-enhanced .site-header{position:sticky;top:0}
+  html.nav-enhanced .nav-inner{flex-wrap:nowrap;align-items:center;gap:10px;min-height:64px;padding:8px 0}
+  html.nav-enhanced .brand{flex:0 0 auto;width:78px;height:52px}
+  html.nav-enhanced .brand img{width:86px;height:86px;transform:translateY(-17px)}
+  html.nav-enhanced .brand:hover img,html.nav-enhanced .brand:focus-visible img{transform:translateY(-17px) scale(1.04)}
+  html.nav-enhanced .nav-menu{position:absolute;top:100%;left:0;right:0;z-index:30;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:4px;width:auto;order:0;margin:0;padding:12px 18px 16px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(6,26,48,.18);opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}
+  html.nav-enhanced .nav-menu.is-open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  html.nav-enhanced .nav-menu a{padding:12px 14px;font-size:14px;border-radius:12px}
+  html.nav-enhanced .nav-menu a.nav-cta{margin-top:6px;text-align:center}
+  html.nav-enhanced .nav-inner .theme-toggle{order:2;margin-left:auto;width:40px;height:40px}
+  html.nav-enhanced .nav-toggle{order:3;display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+  html.nav-enhanced .nav-toggle:hover{background:rgba(37,183,227,.1);border-color:rgba(37,183,227,.45)}
+  html.nav-enhanced .nav-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  html.nav-enhanced .nav-toggle span{display:block;height:2px;border-radius:2px;background:var(--ink-2);transition:transform .25s ease,opacity .2s ease}
+  html.nav-enhanced .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  html.nav-enhanced .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  html.nav-enhanced .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  html.nav-enhanced .nav-menu,html.nav-enhanced .nav-toggle span{transition:none}
+}
