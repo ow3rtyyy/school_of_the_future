@@ -746,15 +746,22 @@ function renderProfile(){
   const element = document.querySelector('[data-profile]');
   if(!element) return;
   const id = new URLSearchParams(location.search).get('id');
-  const [name, , image] = students.find((item) => item[3] === id) || students.at(-1);
+  const [name, role, image] = students.find((item) => item[3] === id) || students.at(-1);
+  const detailed = Boolean(studentProfiles[id]);
   const profile = { ...profileSkeleton, ...(studentProfiles[id] || {}) };
   const className = getSiteConfig().className;
   const photo = image ? `<img src="${photoRoot}${image}" alt="${esc(name)}">` : '<div class="placeholder" style="height:100%;padding:85px 20px"><div class="placeholder-mark">+</div><p>Фото появится позже</p></div>';
+  const figcaption = `<figcaption class="profile-photo-label"><strong>${esc(name)}</strong><span>${esc(className)} · Школа будущего</span></figcaption>`;
+  const backLink = '<a class="back-link" href="../../index.html#students">← Вернуться к ученикам</a>';
+  document.title = `${name} — профиль ученика · ${className}`;
+  if(!detailed){
+    element.innerHTML = `${backLink}<article class="student-profile student-profile--rich"><aside class="profile-aside"><figure class="profile-photo profile-photo--rich">${photo}${figcaption}</figure></aside><div class="profile-content profile-content--rich"><div class="profile-meta"><span class="tag">${esc(profile.tag)}</span><span>${esc(className)} · 2026</span></div><h1 class="page-title">${esc(name)}</h1>${role ? `<p class="profile-subtitle">${esc(role)}</p>` : ''}<p class="profile-lead">Подробный профиль появится позже — совсем скоро здесь будут достижения, проекты и история.</p></div></article>`;
+    return;
+  }
   const directions = profile.directions.length ? `<div class="profile-direction">${profile.directions.map((item) => `<span>${esc(item)}</span>`).join('')}</div>` : '';
   const highlights = profile.highlights.map(([label, title, text]) => `<article class="profile-highlight"><span>${esc(label)}</span><strong>${esc(title)}</strong><p>${esc(text)}</p></article>`).join('');
   const chapters = profile.chapters.map((chapter, index) => `<section class="profile-chapter"><span class="chapter-number">${String(index + 1).padStart(2, '0')}</span><div><h2>${esc(chapter.title)}</h2>${chapter.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}</div></section>`).join('');
-  document.title = `${name} — профиль ученика · ${className}`;
-  element.innerHTML = `<a class="back-link" href="../../index.html#students">← Вернуться к ученикам</a><article class="student-profile student-profile--rich"><aside class="profile-aside"><figure class="profile-photo profile-photo--rich">${photo}<figcaption class="profile-photo-label"><strong>${esc(name)}</strong><span>${esc(className)} · Школа будущего</span></figcaption></figure>${directions}</aside><div class="profile-content profile-content--rich"><div class="profile-meta"><span class="tag">${esc(profile.tag)}</span><span>${esc(className)} · 2026</span></div><h1 class="page-title">${esc(name)}</h1><p class="profile-subtitle">${esc(profile.subtitle)}</p><p class="profile-lead">${esc(profile.lead)}</p><div class="profile-highlights" aria-label="Главные направления">${highlights}</div><div class="profile-story">${chapters}</div><div class="profile-closing"><p>${esc(profile.closing)}</p></div></div></article>`;
+  element.innerHTML = `${backLink}<article class="student-profile student-profile--rich"><aside class="profile-aside"><figure class="profile-photo profile-photo--rich">${photo}${figcaption}</figure>${directions}</aside><div class="profile-content profile-content--rich"><div class="profile-meta"><span class="tag">${esc(profile.tag)}</span><span>${esc(className)} · 2026</span></div><h1 class="page-title">${esc(name)}</h1><p class="profile-subtitle">${esc(profile.subtitle)}</p><p class="profile-lead">${esc(profile.lead)}</p><div class="profile-highlights" aria-label="Главные направления">${highlights}</div><div class="profile-story">${chapters}</div><div class="profile-closing"><p>${esc(profile.closing)}</p></div></div></article>`;
 }
 
 function initHeroScrollCue(){
